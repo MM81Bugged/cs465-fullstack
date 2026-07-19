@@ -1,9 +1,8 @@
 var express = require('express');
 var router = express.Router();
 
-var controller = require('../controllers/travel');
+var ctrlTravel = require('../controllers/travel');
 
-/*Get travel view*/
-router.get('/', controller.travel);
+router.get('/', ctrlTravel.travel);
 
 module.exports = router;
