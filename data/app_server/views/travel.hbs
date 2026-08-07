@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Website template by freewebsitetemplates.com -->
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Dive Sites - Bhaccasyoniztas Beach Resort Website Template</title>
+
+	{{!--NOTE:
+	The leading slash makes the browser look inside the public folder
+	for the CSS file. --}}
+	<link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+
+<body>
+	<div id="background">
+		<div id="page">
+
+			{{!--NOTE:
+			This inserts the reusable header partial into this page. --}}
+			{{> header }}
+
+			<div id="contents">
+				<div class="box">
+					<div>
+						<div class="body">
+							<h1>Travel</h1>
+
+							<ul id="sites">
+
+								{{!--NOTE:
+								The each command starts a loop.
+								It repeats the li section once for every trip
+								passed into this template from travel.js. --}}
+								{{#each trips}}
+
+									<li>
+										<a href="/api/trips/{{this.code}}"><img src="images/{{this.image}}" alt="{{this.name}}"></a>
+										<h2><a href="/travel">{{this.name}}"</a></h2>
+
+										{{{this.description}}}
+									</li>
+
+								{{!--NOTE:
+								This ends the Handlebars loop. --}}
+								{{/each}}
+
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		{{!-- NOTE:
+		This inserts the reusable footer partial into this page. --}}
+		{{> footer }}
+	</div>
+</body>
+</html>

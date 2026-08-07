@@ -34,28 +34,9 @@
 								{{#each trips}}
 
 									<li>
-										<a href="/travel">
+										<a href="/api/trips/{{this.code}}"><img src="images/{{this.image}}" alt="{{this.name}}"></a>
+										<h2><a href="/travel">{{this.name}}"</a></h2>
 
-											{{!--NOTE:
-											this.image retrieves the image filename
-											from the current trip object. --}}
-											<img
-												src="/images/{{this.image}}"
-												alt="{{this.name}}"
-											>
-										</a>
-
-										<h2>
-											{{!--NOTE:
-											this.name retrieves the trip name
-											from the current JSON object. --}}
-											<a href="/travel">{{this.name}}</a>
-										</h2>
-
-										{{!--NOTE:
-										Triple braces are used because the description
-										in trips.json contains HTML paragraph tags.
-										Triple braces allow those tags to render as HTML. --}}
 										{{{this.description}}}
 									</li>
 
